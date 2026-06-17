@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeliKi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span><a href="index.html">BeliKi</a></span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="cari-input" class="input-pencarian" placeholder="Cari produk...">
+            <button class="btn-pencarian"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+            <div class="cart-icon">
+                <a href="keranjang.html" style="color: var(--primary);"><i class="fa-solid fa-basket-shopping"></i></a>
+                <span class="badge"></span>
+            </div>
+            <div class="cart-icon">
+                <a href="pesanan.html" style="color: var(--primary);"><i class="fa-solid fa-box-open"></i></a>
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fa-regular fa-moon"></i>
+            </button>
+            <button class="btn-primary" onclick="window.location.href='auth.html'">Masuk/Daftar</button>
+        </div>
+    </header>
+
+    <!-- SECTION -->
+    <div class="partner-page-wrapper">
+        <div class="partner-form-card">
+
+            <div class="partner-header">
+                <h2><i class="fa-solid fa-store" style="color: var(--primary);"></i> Bergabung Bersama BeliKi</h2>
+                <p>Jadilah pahlawan ekonomi lokal! Lengkapi data tokomu di bawah ini.</p>
+            </div>
+
+            <form id="form-pengajuan-mitra" onsubmit="event.preventDefault(); submitPengajuan();">
+
+                <!-- BLOK 1: Data Pemilik -->
+                <div class="form-section-block">
+                    <h4 class="section-block-title"><i class="fa-solid fa-user-tie"></i> Informasi Pemilik</h4>
+
+                    <div class="form-row">
+                        <div class="form-group-half">
+                            <label>Nama Lengkap (Sesuai KTP)</label>
+                            <input type="text" class="partner-input" placeholder="Masukkan nama lengkap..." required>
+                        </div>
+                        <div class="form-group-half">
+                            <label>Nomor Induk Kependudukan (NIK)</label>
+                            <input type="number" class="partner-input" placeholder="16 digit NIK..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor WhatsApp Aktif</label>
+                        <input type="tel" class="partner-input" placeholder="08xx-xxxx-xxxx" required>
+                    </div>
+                </div>
+
+                <!-- BLOK 2: Data Toko -->
+                <div class="form-section-block">
+                    <h4 class="section-block-title"><i class="fa-solid fa-shop"></i> Informasi Toko</h4>
+
+                    <div class="form-row">
+                        <div class="form-group-half">
+                            <label>Nama Toko / UMKM</label>
+                            <input type="text" class="partner-input" placeholder="Contoh: Kedai Asman..." required>
+                        </div>
+                        <div class="form-group-half">
+                            <label>Kategori Utama</label>
+                            <select class="partner-input" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="kuliner">Kuliner</option>
+                                <option value="kriya">Kerajinan</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="agribisnis">Agribisnis</option>
+                                <option value="jasa">Jasa dan Kreatif</option>
+                                <option value="keperluan sehari sehari-hari">Keperluan Sehari-hari</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alamat Lengkap Toko</label>
+                        <textarea class="partner-input" rows="3"
+                            placeholder="Masukkan alamat lengkap beserta patokan..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- BLOK 3: Berkas Pendukung (Simulasi Upload) -->
+                <div class="form-section-block">
+                    <h4 class="section-block-title"><i class="fa-solid fa-file-signature"></i> Dokumen Legalitas</h4>
+
+                    <div class="file-upload-wrapper">
+                        <label>Foto KTP Pemilik</label>
+                        <div class="file-upload-box">
+                            <i class="fa-solid fa-cloud-arrow-up fa-2x"></i>
+                            <p>Klik atau seret file KTP ke sini (Maks 2MB)</p>
+                            <input type="file" class="file-input-hidden" required>
+                        </div>
+                    </div>
+
+                    <div class="file-upload-wrapper">
+                        <label>Surat Izin Usaha / NIB (Opsional)</label>
+                        <div class="file-upload-box">
+                            <i class="fa-solid fa-file-pdf fa-2x"></i>
+                            <p>Klik atau seret file SIUP/NIB ke sini (PDF/JPG)</p>
+                            <input type="file" class="file-input-hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Persetujuan & Tombol Submit -->
+                <div class="partner-agreement">
+                    <input type="checkbox" id="agree-tnc" class="partner-checkbox" required>
+                    <label for="agree-tnc">Saya menjamin bahwa data yang diberikan adalah benar dan bersedia mematuhi <a
+                            href="#">Syarat & Ketentuan BeliKi</a>.</label>
+                </div>
+
+                <button type="submit" class="btn-submit-partner">
+                    Kirim Pengajuan Kemitraan <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>BeliKi</h4>
+                    <ul>
+                        <li><a href="#top">Beranda</a></li>
+                        <li><a href="#">Rekomendasi</a></li>
+                        <li><a href="#">Kategori</a></li>
+                        <li><a href="#kisah">Tentang Kami</a></li>
+                        <li><a href="#testimoni">Apa Kata Mereka</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Cari sesuatu</h4>
+                    <ul>
+                        <li><a href="">Kuliner</a></li>
+                        <li><a href="">Fashion</a></li>
+                        <li><a href="">Jasa & Kreatif</a></li>
+                        <li><a href="">Keperluan Sehari-hari</a></li>
+                        <li><a href="">Kerajinan Tangan</a></li>
+                        <li><a href="">Agribisnis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bergabung bersama kami</h4>
+                    <ul>
+                        <li><a href="">Ingin produkmu ada di sini?</a></li>
+                        <li><a href="">Ingin membangun usaha?</a></li>
+
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#bottom"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-row">
+                    <div class="title">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>BeliKi</p>
+                    </div>
+                    <div class="cr">
+                        <p>&copy; Copyright 2026, All right Reserve</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // FORM PENGAJUAN MITRA
+        // ==========================================
+        const submitPengajuan = () => {
+            Swal.fire({
+                title: 'Mengunggah Berkas...',
+                html: 'Sedang memproses data tokomu',
+                timer: 2000,
+                timerProgressBar: true,
+                didOpen: () => { Swal.showLoading(); }
+            }).then(() => {
+                Swal.fire({
+                    title: 'Pengajuan Terkirim!',
+                    text: 'Tim Admin BeliKi akan meninjau berkasmu dalam 1x24 jam. Pantau terus emailmu ya!',
+                    icon: 'success',
+                    confirmButtonColor: 'var(--primary)',
+                    confirmButtonText: 'Kembali ke Beranda'
+                }).then(() => {
+                    window.location.href = 'index.html';
+                });
+            });
+        };
+    </script>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

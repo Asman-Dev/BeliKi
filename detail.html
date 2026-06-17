@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeliKi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span><a href="index.html">BeliKi</a></span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="cari-input" class="input-pencarian" placeholder="Cari produk...">
+            <button class="btn-pencarian"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+            <div class="cart-icon">
+                <a href="keranjang.html" style="color: var(--primary);"><i class="fa-solid fa-basket-shopping"></i><span
+                        class="labelMobile">Keranjang Saya</span></a>
+                <span class="badge"></span>
+            </div>
+            <div class="cart-icon">
+                <a href="pesanan.html" style="color: var(--primary);"><i class="fa-solid fa-box-open"></i><span
+                        class="labelMobile">Pesanan Saya</span></a>
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fa-regular fa-moon"></i><span class="labelMobile">Ganti Tema</span>
+            </button>
+            <button class="btn-primary" onclick="window.location.href='auth.html'">Masuk/Daftar</button>
+        </div>
+    </header>
+
+    <!-- SECTION -->
+    <div class="breadcrumb">
+        <span class="highlight-text"></span>
+    </div>
+
+    <section class="product-detail-container">
+        <div class="detail-visual">
+            <div class="main-image-box">
+                <span class="badge-terlaris">Terlaris</span>
+                <img src="https://placehold.co/600x500/png?text=Keripik+Pisang+Jose" alt="Produk Utama"
+                    id="main-product-image" />
+            </div>
+
+            <div class="thumbnail-gallery">
+                <img src="https://placehold.co/100x100/png?text=1" class="thumb active" />
+                <img src="/img/produk/35.png" class="thumb" />
+                <img src="/img/produk/36.png" class="thumb" />
+                <img src="/img/produk/37.png" class="thumb" />
+            </div>
+
+            <!-- TABS BUTTONS -->
+            <div class="detail-tabs">
+                <button class="tab-btn active" data-target="content-detail">Detail Produk</button>
+                <button class="tab-btn" data-target="content-ulasan">Ulasan</button>
+                <button class="tab-btn" data-target="content-rekomendasi">Rekomendasi</button>
+            </div>
+
+            <!-- TABS CONTENT CONTAINER -->
+            <div class="tabs-container">
+
+                <!-- Konten 1: Detail Produk (Yang Aktif Pertama Kali) -->
+                <div class="tab-content" id="content-detail" style="display: block;">
+                    <div class="detail-description">
+                        <!-- Teks lirik lagu "Naik Delman" kamu akan otomatis ditimpa oleh JS di sini wkwk -->
+                    </div>
+                </div>
+
+                <!-- Konten 2: Ulasan Pembeli (Disembunyikan dlu) -->
+                <div class="tab-content" id="content-ulasan" style="display: none; padding-top: 10px;">
+                    <div
+                        style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 10px;">
+                        <p style="margin: 0; font-weight: bold;">⭐ 5.0 - Kak Budi</p>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--text-muted);">"Wah, kualitasnya
+                            melebihi ekspektasi! Pengiriman juga kilat banget. Next order lagi pastinya."</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0; font-weight: bold;">⭐ 4.8 - Siti</p>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--text-muted);">"Bagus banget buat
+                            harga segini. Seller juga ramah pas ditanya-tanya."</p>
+                    </div>
+                </div>
+
+                <!-- Konten 3: Rekomendasi (Disembunyikan dlu) -->
+                <div class="tab-content" id="content-rekomendasi" style="display: none; padding-top: 10px;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">Belum ada rekomendasi
+                        produk serupa saat ini.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="detail-info">
+            <h1 class="detail-title">Keripik Pisang Jose Gyan Kyano Ntahudi</h1>
+
+            <div class="price-section">
+                <h2 class="detail-current-price">
+                    Rp5.000 <span class="detail-discount-badge">99%</span>
+                </h2>
+                <span class="detail-original-price">Rp5.000.000</span>
+            </div>
+
+            <div class="rating-section" style="color: #D95F43;">
+                <i class="fa-solid fa-star"></i> 4.9
+                <span class="divider">|</span> 157 Terjual
+            </div>
+
+            <div class="store-box">
+                <div class="store-info-text">
+                    <h4>
+                        Dari: <span class="store-name">JoseStore77</span>
+                        <i class="fa-solid fa-circle-check verified-icon"></i>
+                    </h4>
+                    <p style="color: #8e8e93">
+                        <i class="fa-solid fa-location-dot"></i> Barombong, Makassar,
+                        Sulawesi Selatan
+                    </p>
+                    <p style="color: #8e8e93">
+                        <i class="fa-solid fa-star"></i> 4.9 (3rb ulasan)
+                    </p>
+                    <p style="color: #8e8e93">
+                        <i class="fa-regular fa-clock"></i> 08:00 - 20:00
+                    </p>
+                </div>
+                <button class="btn-kunjungi-toko">
+                    <i class="fa-solid fa-store"></i> Kunjungi Toko
+                </button>
+            </div>
+
+            <div class="shipping-box">
+                <h4>Pengiriman</h4>
+                <p>
+                    <i class="fa-solid fa-truck-fast"></i> Ongkir Rp3.000 <br> COD, Transfer <br> Estimasi: 2 Jam
+                </p>
+            </div>
+        </div>
+
+        <div class="detail-action">
+            <div class="checkout-card">
+                <h4 style="text-align: center; margin-bottom: 1rem">
+                    Jumlah Pembelian
+                </h4>
+
+                <div class="quantity-control">
+                    <button class="qty-btn">-</button>
+                    <input type="text" value="1" readonly class="qty-input" />
+                    <button class="qty-btn">+</button>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="summary-row">
+                        <span>Harga Pembelian</span>
+                        <div style="text-align: right">
+                            <span class="sum-current">Rp5.000</span>
+                            <span class="sum-crossed">Rp5.000.000</span>
+                        </div>
+                    </div>
+                    <div class="summary-row">
+                        <span>Biaya Ongkir</span>
+                        <span class="ongkir">Rp3.000</span>
+                    </div>
+                    <hr class="summary-divider" />
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span class="total-price">Rp8.000</span>
+                    </div>
+                </div>
+
+                <div class="checkout-buttons">
+                    <button class="btn-buy-now">Beli Sekarang</button>
+                    <button class="btn-add-cart-main">
+                        <i class="fa-solid fa-basket-shopping"></i> Tambahkan
+                    </button>
+                </div>
+            </div>
+
+            <div class="interaction-widget">
+                <button class="btn-wishlist">
+                    <i class="fa-regular fa-heart"></i> Favoritkan
+                </button>
+                <div class="share-section">
+                    <span class="share-text">Bagikan:</span>
+                    <div class="share-icons">
+                        <button class="btn-share wa">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                        <button class="btn-share ig">
+                            <i class="fa-brands fa-instagram"></i>
+                        </button>
+                        <button class="btn-share link">
+                            <i class="fa-solid fa-link"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>BeliKi</h4>
+                    <ul>
+                        <li><a href="#top">Beranda</a></li>
+                        <li><a href="#">Rekomendasi</a></li>
+                        <li><a href="#">Kategori</a></li>
+                        <li><a href="#kisah">Tentang Kami</a></li>
+                        <li><a href="#testimoni">Apa Kata Mereka</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Cari sesuatu</h4>
+                    <ul>
+                        <li><a href="">Kuliner</a></li>
+                        <li><a href="">Fashion</a></li>
+                        <li><a href="">Jasa & Kreatif</a></li>
+                        <li><a href="">Keperluan Sehari-hari</a></li>
+                        <li><a href="">Kerajinan Tangan</a></li>
+                        <li><a href="">Agribisnis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bergabung bersama kami</h4>
+                    <ul>
+                        <li><a href="">Ingin produkmu ada di sini?</a></li>
+                        <li><a href="">Ingin membangun usaha?</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#bottom"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-row">
+                    <div class="title">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>BeliKi</p>
+                    </div>
+                    <div class="cr">
+                        <p>&copy; Copyright 2026, All right Reserve</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

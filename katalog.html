@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeliKi - Katalog</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span><a href="index.html">BeliKi</a></span>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+            <div class="cart-icon">
+                <a href="keranjang.html" style="color: var(--primary);"><i class="fa-solid fa-basket-shopping"></i><span
+                        class="labelMobile">Keranjang Saya</span></a>
+                <span class="badge"></span>
+            </div>
+            <div class="cart-icon">
+                <a href="pesanan.html" style="color: var(--primary);"><i class="fa-solid fa-box-open"></i><span
+                        class="labelMobile">Pesanan Saya</span></a>
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fa-regular fa-moon"></i><span class="labelMobile">Ganti Tema</span>
+            </button>
+            <button class="btn-primary" onclick="window.location.href='auth.html'">Masuk/Daftar</button>
+        </div>
+    </header>
+
+    <!-- SECTION HERO KATALOG -->
+    <section class="catalog-hero">
+        <div class="catalog-header">
+            <h1 class="catalog-title">
+                Dukung Kreasi Lokal <br>
+                <span class="highlight-text">Majukan UMKM INDONESIA</span>
+            </h1>
+
+            <div class="catalog-search">
+                <input type="text" id="cari-input" class="input-pencarian">
+                <button class="btn-pencarian"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="tubelight-line"></div>
+        </div>
+
+        <!-- ANIMASI PANAH BAWAH -->
+        <div class="scroll-down">
+            <a href="#rekomendasi">
+                <span>Temukan lebih banyak di bawah</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+
+        <!-- SECTION PENCARIAN POPULER -->
+        <section class="trending-section">
+            <h3 class="trending-title">Pencarian <span class="highlight-text">Populer</span></h3>
+            <div class="trending-tags" id="trending-container">
+                <!-- Tag -->
+            </div>
+        </section>
+
+        <div class="filter-controls">
+            <button class="filter-btn" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter=".kuliner">Kuliner <i class="fa-solid fa-utensils"></i></button>
+            <button class="filter-btn" data-filter=".fashion">Fashion <i class="fa-solid fa-shirt"></i></button>
+            <button class="filter-btn" data-filter=".jasa">Jasa & Kreatif <i class="fa-solid fa-headset"></i></button>
+            <button class="filter-btn" data-filter=".sehari">Keperluan <i class="fa-solid fa-box-open"></i></button>
+            <button class="filter-btn" data-filter=".kerajinan">Kerajinan <i class="fa-solid fa-hammer"></i></button>
+            <button class="filter-btn" data-filter=".agribisnis">Agribisnis <i class="fa-solid fa-leaf"></i></button>
+        </div>
+    </section>
+
+    <section class="catalog-card-section">
+        <div class="mix-container">
+        </div>
+    </section>
+
+    <section class="featured-seller-section">
+        <h2 class="featured-main-title"><span>UMKM Pilihan </span>Bulan
+            Ini 🔥</h2>
+
+        <div class="featured-banner">
+            <!-- Bagian Kiri: Gambar dengan Overlay Gradasi -->
+            <div class="featured-image-wrapper">
+                <img src="/img/breakSection/umkmpopuler1.png" alt="UMKM Pilihan">
+                <div class="featured-gradient"></div>
+            </div>
+
+            <!-- Bagian Kanan: Produk Unggulan -->
+            <div class="featured-content">
+                <h3 class="featured-subtitle">Produk <span class="text-slate-800 dark:text-white">Unggulan</span> Mereka
+                </h3>
+
+                <div class="featured-products">
+                    <!-- Kartu Mini 1 -->
+                    <div class="mini-card">
+                        <img src="/img/breakSection/produkumkmpopuler1.png" alt="Nasi Padang">
+                        <div class="mini-card-info">
+                            <h4>Nasi Padang Ayam</h4>
+                            <span class="mini-price">Rp 15.000</span>
+                            <button class="btn-mini-add">Tambahkan <i class="fa-solid fa-basket-shopping"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="mini-card">
+                        <img src="/img/breakSection/produkumkmpopuler1.png" alt="Nasi Padang">
+                        <div class="mini-card-info">
+                            <h4>Nasi Padang Ayam</h4>
+                            <span class="mini-price">Rp 15.000</span>
+                            <button class="btn-mini-add">Tambahkan <i class="fa-solid fa-basket-shopping"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="mini-card">
+                        <img src="/img/breakSection/produkumkmpopuler1.png" alt="Nasi Padang">
+                        <div class="mini-card-info">
+                            <h4>Nasi Padang Ayam</h4>
+                            <span class="mini-price">Rp 15.000</span>
+                            <button class="btn-mini-add">Tambahkan <i class="fa-solid fa-basket-shopping"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: JELAJAHI KARYA DAERAH (INTERACTIVE MAP) -->
+    <section class="map-section">
+        <div class="section-header">
+            <h2>Jelajahi <span class="highlight-text">Karya Daerah</span></h2>
+            <p>Pilih provinsi pada peta untuk melihat potensi UMKM lokal</p>
+        </div>
+
+        <!-- Wadah Peta -->
+        <div id="indonesia-map" class="map-container"></div>
+    </section>
+
+    <!-- SECTION TENTANG -->
+    <section class="about-beliki-section" id="kisah">
+        <div class="about-container">
+
+            <div class="about-image-wrapper">
+                <div class="about-image-backdrop"></div>
+                <img src="/img/ilustrasi/ilustrasi6.png" alt="Tentang BeliKi" class="about-illustration">
+            </div>
+
+            <div class="about-content">
+                <h2 class="about-title">Kenapa Harus <span class="highlight-text">BeliKi</span>?</h2>
+                <p class="about-desc">
+                    Lahir dari semangat anak muda kampus, BeliKi bukan sekadar platform belanja biasa. Kami adalah
+                    jembatan digital yang menghubungkan karya pelaku UMKM lokal dengan pasar yang lebih luas. Misi kami
+                    sederhana: <strong>Membuat produk lokal naik kelas!</strong>
+                </p>
+
+                <div class="about-points">
+                    <div class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <div class="point-text">
+                            <h4 class="point-title">Go Digital</h4>
+                            <p class="point-desc">Membantu UMKM tradisional bertransformasi ke era modern dengan mudah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                        <div class="point-text">
+                            <h4 class="point-title">Dukungan Penuh</h4>
+                            <p class="point-desc">Platform yang dirancang super simpel dan ramah untuk penjual maupun
+                                pembeli.</p>
+                        </div>
+                    </div>
+
+                    <div class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-earth-asia"></i></div>
+                        <div class="point-text">
+                            <h4 class="point-title">Jangkauan Luas</h4>
+                            <p class="point-desc">Membuka peluang pasar baru yang tak lagi dibatasi oleh jarak dan
+                                waktu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>BeliKi</h4>
+                    <ul>
+                        <li><a href="#top">Beranda</a></li>
+                        <li><a href="#">Rekomendasi</a></li>
+                        <li><a href="#">Kategori</a></li>
+                        <li><a href="#kisah">Tentang Kami</a></li>
+                        <li><a href="#testimoni">Apa Kata Mereka</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Cari sesuatu</h4>
+                    <ul>
+                        <li><a href="">Kuliner</a></li>
+                        <li><a href="">Fashion</a></li>
+                        <li><a href="">Jasa & Kreatif</a></li>
+                        <li><a href="">Keperluan Sehari-hari</a></li>
+                        <li><a href="">Kerajinan Tangan</a></li>
+                        <li><a href="">Agribisnis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bergabung bersama kami</h4>
+                    <ul>
+                        <li><a href="">Ingin produkmu ada di sini?</a></li>
+                        <li><a href="">Ingin membangun usaha?</a></li>
+
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#bottom"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-row">
+                    <div class="title">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>BeliKi</p>
+                    </div>
+                    <div class="cr">
+                        <p>&copy; Copyright 2026, All right Reserve</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mixitup/3.3.1/mixitup.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeliKi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span><a href="index.html">BeliKi</a></span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="cari-input" class="input-pencarian" placeholder="Cari produk...">
+            <button class="btn-pencarian"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fa-regular fa-moon"></i><span class="labelMobile">Ganti Tema</span>
+            </button>
+            <button class="btn-primary" onclick="window.location.href='auth.html'">Masuk/Daftar</button>
+        </div>
+    </header>
+
+    <!-- SECTION -->
+    <div class="breadcrumb">
+        Beranda &gt; Kuliner &gt;
+        <span class="highlight-text">Keripik Pisang</span>
+    </div>
+    <!-- KONTINER UTAMA CHECKOUT -->
+    <section class="checkout-page-container">
+        
+        <!-- KOLOM KIRI: INFO PENGIRIMAN & BARANG -->
+        <div class="checkout-left">
+
+            <!-- BOX ALAMAT -->
+            <div class="checkout-box">
+                <h3 class="checkout-title"><i class="fa-solid fa-location-dot"></i> Alamat Pengiriman</h3>
+
+                <div class="address-section border-bottom-dashed">
+                    <div class="address-content">
+                        <span class="text-label">Penerima:</span>
+                        <p class="text-bold">Asman Aris</p>
+                        <p id="co-receiver-address" class="text-desc">Memuat alamat Anda...</p>
+                    </div>
+                </div>
+                <div class="address-section">
+                    <span class="text-label">Pengirim (Toko):</span>
+                    <p id="co-store-name" class="text-bold">Memuat nama toko...</p>
+                    <p id="co-store-address" class="text-desc">Memuat alamat...</p>
+                </div>
+            </div>
+
+            <!-- BOX RINCIAN PRODUK -->
+            <div class="checkout-box">
+                <h3 class="checkout-title"><i class="fa-solid fa-box-open"></i> Rincian Pesanan</h3>
+
+                <div class="product-rincian-row">
+                    <img id="co-img" src="" alt="Produk" class="co-product-img">
+                    <div class="co-product-info">
+                        <h4 id="co-name" class="co-product-name">Memuat produk...</h4>
+                        <p class="co-qty-price">
+                            <span id="co-qty-text">1</span> x <span id="co-price">Rp0</span>
+                        </p>
+                    </div>
+                    <div id="co-subtotal" class="co-subtotal-text">Rp0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN: RINGKASAN & PEMBAYARAN -->
+        <div class="checkout-right">
+            <h3 class="checkout-title-margin">Ringkasan Belanja</h3>
+
+            <div class="summary-row">
+                <span class="text-label">Total Harga Barang</span>
+                <span id="summary-subtotal" class="text-bold">Rp0</span>
+            </div>
+            <div class="summary-row">
+                <span class="text-label">Ongkos Kirim</span>
+                <span id="summary-ongkir" class="text-bold">Rp0</span>
+            </div>
+            <div class="summary-row margin-bottom-lg">
+                <span class="text-label">Biaya Layanan</span>
+                <span id="summary-fee" class="text-bold">Rp1.000</span>
+            </div>
+
+            <hr class="summary-divider">
+
+            <div class="summary-total-row">
+                <span class="total-label">Total Tagihan</span>
+                <span id="summary-total" class="total-value">Rp0</span>
+            </div>
+
+            <!-- BAGIAN PILIH METODE PEMBAYARAN -->
+            <div class="payment-selection">
+                <label class="payment-label">Pilih Metode Pembayaran</label>
+                <select id="payment-method" class="payment-select">
+                    <option value="qris">QRIS (Otomatis)</option>
+                    <option value="transfer">Transfer Bank (Virtual Account)</option>
+                    <option value="cod">Bayar di Tempat (COD)</option>
+                </select>
+            </div>
+
+            <!-- WADAH VISUAL PEMBAYARAN DINAMIS -->
+            <div id="payment-visual" class="payment-visual-box">
+                <p class="visual-desc">Scan QRIS via M-Banking / E-Wallet</p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QRIS BeliKi" class="qris-img">
+                <p class="visual-title">BeliKi Pay</p>
+            </div>
+
+            <button id="btn-process-payment" class="btn-process">
+                Bayar Sekarang (Simulasi) <i class="fa-solid fa-shield-halved"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- MODAL SIMULASI PAYMENT GATEWAY -->
+    <div id="payment-modal" class="payment-modal-overlay" style="display: none;">
+        <div class="payment-modal-card">
+            <div class="modal-header">
+                <h3 class="modal-header-title">MockPay Sandbox Env</h3>
+                <p class="modal-header-desc">ID Transaksi: <span id="tx-id">TRX-12345</span></p>
+            </div>
+            <div class="modal-body">
+                <p class="modal-label">Total Pembayaran</p>
+                <h2 id="modal-total" class="modal-total-value">Rp0</h2>
+                <p class="modal-desc">Silakan selesaikan pembayaran. Karena ini adalah mode simulasi, Anda cukup menekan tombol di bawah ini.</p>
+                
+                <button id="btn-simulate-success" class="btn-simulate">
+                    Simulasikan Pembayaran Berhasil
+                </button>
+                <button id="btn-cancel-payment" class="btn-cancel">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>BeliKi</h4>
+                    <ul>
+                        <li><a href="#top">Beranda</a></li>
+                        <li><a href="#">Rekomendasi</a></li>
+                        <li><a href="#">Kategori</a></li>
+                        <li><a href="#kisah">Tentang Kami</a></li>
+                        <li><a href="#testimoni">Apa Kata Mereka</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Cari sesuatu</h4>
+                    <ul>
+                        <li><a href="">Kuliner</a></li>
+                        <li><a href="">Fashion</a></li>
+                        <li><a href="">Jasa & Kreatif</a></li>
+                        <li><a href="">Keperluan Sehari-hari</a></li>
+                        <li><a href="">Kerajinan Tangan</a></li>
+                        <li><a href="">Agribisnis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bergabung bersama kami</h4>
+                    <ul>
+                        <li><a href="">Ingin produkmu ada di sini?</a></li>
+                        <li><a href="">Ingin membangun usaha?</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#bottom"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-row">
+                    <div class="title">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>BeliKi</p>
+                    </div>
+                    <div class="cr">
+                        <p>&copy; Copyright 2026, All right Reserve</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

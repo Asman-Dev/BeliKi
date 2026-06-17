@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeliKi - Dashboard Admin UMKM</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+        /* RESET & VARIABEL */
+        :root {
+            --admin-primary: #e74c3c;
+            --admin-dark: #2c3e50;
+            --admin-bg: #f4f7f6;
+            --text-main: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--admin-bg);
+            color: var(--text-main);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background-color: var(--admin-dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            color: var(--admin-primary);
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            flex: 1;
+        }
+
+        .menu-item {
+            padding: 15px 24px;
+            color: #adb5bd;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-left-color: var(--admin-primary);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 15px 24px;
+            color: #e74c3c;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        /* SECTION CONTAINER (Sistem Tab) */
+        .admin-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DASHBOARD CARDS */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #eef2f5;
+        }
+
+        .stat-info h4 {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 8px;
+            font-weight: normal;
+        }
+
+        .stat-info h2 {
+            font-size: 1.2rem;
+            color: var(--admin-dark);
+            margin: 0;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* CHART & TABLES BOX */
+        .content-box {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f5;
+            margin-bottom: 24px;
+        }
+
+        .box-title {
+            margin: 0 0 20px 0;
+            font-size: 1.2rem;
+            color: var(--admin-dark);
+        }
+
+        /* CSS UNTUK TABEL & TOMBOL AKSI */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eef2f5;
+            font-size: 0.95rem;
+        }
+
+        .admin-table th {
+            background: #f8f9fa;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .btn-action {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: white;
+            margin-right: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-approve {
+            background: #2ecc71;
+        }
+
+        .btn-reject {
+            background: #e74c3c;
+        }
+
+        .btn-detail {
+            background: #3498db;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+        }
+
+        .btn-action:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-pending {
+            background: #fef0cd;
+            color: #856404;
+        }
+
+        .badge-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* FIX BUG SWEETALERT BIKIN TOMBOL LOGOUT LOMPAT */
+        body.swal2-height-auto {
+            height: 100vh !important;
+        }
+
+
+        /* RESPONSIVE HALAMAN ADMIN */
+        .content-box {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .admin-table {
+            min-width: 800px;
+        }
+
+        /* 1. TABLET (Maksimal 768px) */
+        @media (max-width: 768px) {
+
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+                padding: 0 20px;
+                overflow-x: auto;
+                white-space: nowrap;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 10;
+            }
+
+            .sidebar-header {
+                padding: 15px;
+                border-bottom: none;
+                border-right: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .sidebar-menu {
+                flex-direction: row;
+                padding: 0;
+                flex: unset;
+            }
+
+            .menu-item {
+                border-left: none;
+                border-bottom: 4px solid transparent;
+                padding: 15px 20px;
+            }
+
+            .menu-item:hover,
+            .menu-item.active {
+                border-left-color: transparent;
+                border-bottom-color: var(--admin-primary);
+            }
+
+            .logout-btn {
+                margin-top: 0;
+                margin-left: auto;
+                border-top: none;
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 2. MOBILE / HP (Maksimal 500px) */
+        @media (max-width: 500px) {
+            .sidebar {
+                padding: 0 10px;
+            }
+
+            .sidebar-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .menu-item {
+                padding: 15px 10px;
+                font-size: 0.9rem;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR KIRI -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fa-solid fa-cart-shopping"></i> BeliKi Admin</h2>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-target="sec-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard
+            </div>
+            <div class="menu-item" data-target="sec-produk"><i class="fa-solid fa-box"></i> Daftar Produk</div>
+            <div class="menu-item" data-target="sec-mitra"><i class="fa-solid fa-store"></i> Daftar Mitra</div>
+            <div class="menu-item" data-target="sec-req-produk"><i class="fa-solid fa-boxes-packing"></i> Pengajuan
+                Produk</div>
+            <div class="menu-item" data-target="sec-req-mitra"><i class="fa-solid fa-handshake"></i> Pengajuan Mitra
+            </div>
+        </div>
+        <div class="logout-btn" onclick="logoutAdmin()">
+            <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </div>
+    </aside>
+
+    <!-- KONTEN KANAN -->
+    <main class="main-content">
+        <div class="top-header">
+            <h2 id="page-title">Dashboard</h2>
+            <div class="admin-profile">
+                <img src="/img/ilustrasi/ilustrasi7.png" width="40" style="border-radius: 50%;">
+                <span>Halo, Administrator</span>
+            </div>
+        </div>
+
+        <!-- DASHOBOARD -->
+        <section id="sec-dashboard" class="admin-section active">
+
+            <div class="card-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Total Produk Aktif</h4>
+                        <h2>95</h2>
+                    </div>
+                    <div class="stat-icon" style="background: #3498db;"><i class="fa-solid fa-box"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Mitra UMKM</h4>
+                        <h2>15</h2>
+                    </div>
+                    <div class="stat-icon" style="background: #2ecc71;"><i class="fa-solid fa-store"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Pengajuan Pending</h4>
+                        <h2>4</h2>
+                    </div>
+                    <div class="stat-icon" style="background: #f1c40f;"><i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Total Transaksi</h4>
+                        <h2>Rp 45.2M</h2>
+                    </div>
+                    <div class="stat-icon" style="background: var(--admin-primary);"><i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3 class="box-title">Statistik Penjualan Bulan Ini</h3>
+                <canvas id="salesChart" height="80"></canvas>
+            </div>
+        </section>
+
+
+        <!-- SECTION DAFTAR PRODUK AKTIF -->
+        <section id="sec-produk" class="admin-section">
+            <div class="content-box">
+                <h3 class="box-title">Daftar Produk Aktif</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Produk</th>
+                            <th>Toko</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-produk-aktif">
+                        <!-- Data JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="sec-mitra" class="admin-section">
+            <div class="content-box">
+                <h3 class="box-title">Daftar Mitra UMKM Aktif</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Toko</th>
+                            <th>Lokasi</th>
+                            <th>Jumlah Produk</th>
+                            <th>Status</th>
+                            <th colspan="2">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-mitra-aktif">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- SECTION PENGAJUAN PRODUK -->
+        <section id="sec-req-produk" class="admin-section">
+            <div class="content-box">
+                <h3 class="box-title">Verifikasi Pengajuan Produk Baru</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Produk</th>
+                            <th>Toko</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-pengajuan">
+                        <!-- Data JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="sec-req-mitra" class="admin-section">
+            <div class="content-box">
+                <h3 class="box-title">Verifikasi Pengajuan Mitra Baru</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Toko</th>
+                            <th>Pemilik</th>
+                            <th>Kontak</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-pengajuan-mitra">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT ADMIN -->
+    <script>
+        // 1. LOGIKA PERPINDAHAN MENU (TABS) & SIMPAN KE LOCALSTORAGE
+        const menuItems = document.querySelectorAll('.menu-item');
+        const sections = document.querySelectorAll('.admin-section');
+        const pageTitle = document.getElementById('page-title');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                menuItems.forEach(m => m.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+
+                item.classList.add('active');
+                const targetId = item.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+
+                pageTitle.innerText = item.innerText;
+
+                localStorage.setItem('activeBeliKiAdminTab', targetId);
+            });
+        });
+
+        const savedTab = localStorage.getItem('activeBeliKiAdminTab');
+        if (savedTab) {
+            const activeMenu = document.querySelector(`.menu-item[data-target="${savedTab}"]`);
+            if (activeMenu) {
+                activeMenu.click();
+            }
+        }
+
+        // 2. INISIALISASI CHART.JS
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+                datasets: [{
+                    label: 'Omset Penjualan (Juta Rupiah)',
+                    data: [12, 19, 15, 25],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'rgba(231, 76, 60, 0.2)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // 3. LOGIKA LOGOUT SIMULASI
+        function logoutAdmin() {
+            Swal.fire({
+                title: 'Keluar Dashboard?',
+                text: 'Anda akan kembali ke halaman utama BeliKi.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e74c3c',
+                cancelButtonColor: '#888',
+                confirmButtonText: 'Ya, Keluar'
+            }).then((result) => {
+                if (result.isConfirmed) window.location.href = 'index.html';
+            });
+        }
+
+        // ==========================================
+        // LOGIKA DATABASE DUMMY
+        // ==========================================
+
+        // 1. Data Dummy Awal
+        let produkAktif = [
+            {
+                "id": 101,
+                "name": "Keripik Pisang Khas",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 102,
+                "name": "Kue Tradisional Lapis",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 103,
+                "name": "Batik Cap Motif Merah",
+                "seller": "Toko Batik Desa",
+                "status": "Aktif"
+            },
+            {
+                "id": 104,
+                "name": "Sarung Tenun Lokal",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 105,
+                "name": "Minyak Kayu Putih Aromaterapi",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 106,
+                "name": "Lumut Hias Pot Kecil",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 107,
+                "name": "Tamalanrea Tenun Sulawesi",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 108,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 109,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 110,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 111,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 112,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 113,
+                "name": "Keripik Pisang Khas",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 114,
+                "name": "Kue Tradisional Lapis",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 115,
+                "name": "Batik Cap Motif Merah",
+                "seller": "Toko Batik Desa",
+                "status": "Aktif"
+            },
+            {
+                "id": 116,
+                "name": "Sarung Tenun Lokal",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 117,
+                "name": "Minyak Kayu Putih Aromaterapi",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 118,
+                "name": "Lumut Hias Pot Kecil",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 119,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 120,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 121,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 122,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 123,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 124,
+                "name": "Keripik Pisang Khas",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 125,
+                "name": "Kue Tradisional Lapis",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 126,
+                "name": "Batik Cap Motif Merah",
+                "seller": "Toko Batik Desa",
+                "status": "Aktif"
+            },
+            {
+                "id": 127,
+                "name": "Sarung Tenun Lokal",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 128,
+                "name": "Minyak Kayu Putih Aromaterapi",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 129,
+                "name": "Lumut Hias Pot Kecil",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 130,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 131,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 132,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 133,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 134,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 135,
+                "name": "Keripik Pisang Khas",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 136,
+                "name": "Kue Tradisional Lapis",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 137,
+                "name": "Batik Cap Motif Merah",
+                "seller": "Toko Batik Desa",
+                "status": "Aktif"
+            },
+            {
+                "id": 138,
+                "name": "Sarung Tenun Lokal",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 139,
+                "name": "Minyak Kayu Putih Aromaterapi",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 140,
+                "name": "Lumut Hias Pot Kecil",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 141,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 142,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 143,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 144,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 145,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 146,
+                "name": "Tamalanrea Tenun Sulawesi",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 147,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 148,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 149,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 150,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 151,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 152,
+                "name": "Keripik Pisang Khas",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 153,
+                "name": "Kue Tradisional Lapis",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 154,
+                "name": "Batik Cap Motif Merah",
+                "seller": "Toko Batik Desa",
+                "status": "Aktif"
+            },
+            {
+                "id": 155,
+                "name": "Sarung Tenun Lokal",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 156,
+                "name": "Minyak Kayu Putih Aromaterapi",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 157,
+                "name": "Lumut Hias Pot Kecil",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 158,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 159,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 160,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 161,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 162,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 163,
+                "name": "Keripik Pisang Khas",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 164,
+                "name": "Kue Tradisional Lapis",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 165,
+                "name": "Batik Cap Motif Merah",
+                "seller": "Toko Batik Desa",
+                "status": "Aktif"
+            },
+            {
+                "id": 166,
+                "name": "Sarung Tenun Lokal",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 167,
+                "name": "Minyak Kayu Putih Aromaterapi",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 168,
+                "name": "Lumut Hias Pot Kecil",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 169,
+                "name": "Anyaman Alas Lokal",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 170,
+                "name": "Kopi Robusta Giling",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 171,
+                "name": "Sambal Terasi Rumah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 172,
+                "name": "Bibit Cabai Rawit",
+                "seller": "Kebun Benih Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 173,
+                "name": "Jasa Desain Logo",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 174,
+                "name": "Medan Minyak Goreng",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 175,
+                "name": "Palembang Kue Lempir",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 176,
+                "name": "Lampung Sabun Cuci",
+                "seller": "Apotek Tradisi",
+                "status": "Aktif"
+            },
+            {
+                "id": 177,
+                "name": "Aceh Kopi Gayo",
+                "seller": "Kopi Lokal Sejati",
+                "status": "Aktif"
+            },
+            {
+                "id": 178,
+                "name": "Pontianak Anyaman Rotan",
+                "seller": "Anyam Cantik",
+                "status": "Aktif"
+            },
+            {
+                "id": 179,
+                "name": "Banjarmasin Kue Basah",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 180,
+                "name": "Balikpapan Kayu Jati",
+                "seller": "Kreasi Hijau Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 181,
+                "name": "DenpasarSarung Bali",
+                "seller": "Kreasi Tenun Kita",
+                "status": "Aktif"
+            },
+            {
+                "id": 182,
+                "name": "MataramKeripik Umbi",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 183,
+                "name": "KupangSambal Roa",
+                "seller": "Warung Rasa Kampung",
+                "status": "Aktif"
+            },
+            {
+                "id": 184,
+                "name": "JayapuraMie Khas Papua",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 185,
+                "name": "Pangkal PinangTeh Lokal",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 186,
+                "name": "BangkaKeripik Singkong",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 187,
+                "name": "TernateKacang Godog",
+                "seller": "Toko Cemilan Nusantara",
+                "status": "Aktif"
+            },
+            {
+                "id": 188,
+                "name": "AmbonDukun Kue",
+                "seller": "Dapur Kue Warisan",
+                "status": "Aktif"
+            },
+            {
+                "id": 189,
+                "name": "Jasa Gambar Denah",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 190,
+                "name": "Jasa Foto Produk",
+                "seller": "Studio Foto Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 191,
+                "name": "Jasa Tulis Artikel",
+                "seller": "Toko Tulis Artikel",
+                "status": "Aktif"
+            },
+            {
+                "id": 192,
+                "name": "Jasa Edit Video",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            },
+            {
+                "id": 193,
+                "name": "Jasa Pembuatan Website",
+                "seller": "Studio Web Kreatif",
+                "status": "Aktif"
+            },
+            {
+                "id": 194,
+                "name": "Jasa Konsultasi Bisnis",
+                "seller": "Toko Jasa Profesional",
+                "status": "Aktif"
+            },
+            {
+                "id": 195,
+                "name": "Jasa Pelatihan Online",
+                "seller": "Studio Kreatif Lokal",
+                "status": "Aktif"
+            }
+        ];
+
+        let pengajuanProduk = [
+            {
+                id: 201,
+                name: "Petasan / Kembang Api",
+                seller: "Toko Bahaya",
+                status: "Pending",
+            },
+            {
+                id: 202,
+                name: "Madu Hutan Liar",
+                seller: "Sumbawa Honey",
+                status: "Pending",
+            },
+        ];
+
+        // 2. Fungsi Render Tabel Produk Aktif
+        function renderProdukAktif() {
+            const tbody = document.getElementById("tbody-produk-aktif");
+            tbody.innerHTML = "";
+
+            produkAktif.forEach((item, index) => {
+                tbody.innerHTML += `
+          <tr style="animation: fadeIn 0.5s;">
+            <td>#${item.id}</td>
+            <td><strong>${item.name}</strong></td>
+            <td><i class="fa-solid fa-store"></i> ${item.seller}</td>
+            <td><span class="badge badge-active">${item.status}</span></td>
+            <td>
+              <button class="btn-action btn-detail" onclick="lihatDetail('${item.name}')"><i class="fa-solid fa-eye"></i> Detail</button>
+              <button class="btn-action btn-delete" onclick="hapusProduk(${index})"><i class="fa-solid fa-trash"></i> Hapus</button>
+            </td>
+          </tr>
+        `;
+            });
+        }
+
+        // 3. Fungsi Render Tabel Pengajuan
+        function renderPengajuan() {
+            const tbody = document.getElementById("tbody-pengajuan");
+            tbody.innerHTML = "";
+
+            if (pengajuanProduk.length === 0) {
+                tbody.innerHTML =
+                    '<tr><td colspan="5" style="text-align:center; color:#888;">Tidak ada pengajuan baru.</td></tr>';
+                return;
+            }
+
+            pengajuanProduk.forEach((item, index) => {
+                tbody.innerHTML += `
+          <tr style="animation: fadeIn 0.5s;">
+            <td>#${item.id}</td>
+            <td><strong>${item.name}</strong></td>
+            <td><i class="fa-solid fa-store"></i> ${item.seller}</td>
+            <td><span class="badge badge-pending">${item.status}</span></td>
+            <td>
+              <button class="btn-action btn-approve" onclick="setujuPengajuan(${index})"><i class="fa-solid fa-check"></i> Setuju</button>
+              <button class="btn-action btn-reject" onclick="tolakPengajuan(${index})"><i class="fa-solid fa-xmark"></i> Tolak</button>
+            </td>
+          </tr>
+        `;
+            });
+        }
+
+        // Panggil fungsi render saat halaman pertama kali dibuka
+        renderProdukAktif();
+        renderPengajuan();
+
+        // ==========================================
+        // LOGIKA AKSI (TOLAK, SETUJU, HAPUS)
+        // ==========================================
+
+        // Aksi Setuju (Pindah Data dari Pengajuan ke Aktif)
+        window.setujuPengajuan = function (index) {
+            let produkDisetujui = pengajuanProduk[index];
+            produkDisetujui.status = "Aktif";
+
+            produkAktif.push(produkDisetujui);
+            pengajuanProduk.splice(index, 1);
+
+            renderProdukAktif();
+            renderPengajuan();
+
+            Swal.fire(
+                "Berhasil!",
+                `Produk "${produkDisetujui.name}" telah disetujui dan masuk ke Daftar Produk.`,
+                "success",
+            );
+        };
+
+        // Aksi Tolak
+        window.tolakPengajuan = function (index) {
+            let produkDitolak = pengajuanProduk[index];
+
+            Swal.fire({
+                title: "Tolak Pengajuan",
+                html: `
+          <div style="text-align: left;">
+            <p style="margin-bottom: 5px; font-weight: bold;">Pilih Alasan Penolakan:</p>
+            <select id="alasan-tolak" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 15px;">
+              <option value="Produk Berbahaya / Ilegal">Produk Berbahaya / Ilegal</option>
+              <option value="Informasi Tidak Lengkap">Informasi Tidak Lengkap</option>
+              <option value="Foto Kurang Jelas">Foto Kurang Jelas / Melanggar Hak Cipta</option>
+            </select>
+            <p style="margin-bottom: 5px; font-weight: bold;">Detail Tambahan:</p>
+            <textarea id="detail-tolak" rows="3" placeholder="Ceritakan detail alasan kegagalan di sini..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: inherit; resize: none;"></textarea>
+          </div>
+        `,
+                showCancelButton: true,
+                confirmButtonText: "Kirim Penolakan",
+                confirmButtonColor: "#e74c3c",
+                cancelButtonText: "Batal",
+                preConfirm: () => {
+                    return {
+                        alasan: document.getElementById("alasan-tolak").value,
+                        detail: document.getElementById("detail-tolak").value,
+                    };
+                },
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Hapus dari array pengajuan
+                    pengajuanProduk.splice(index, 1);
+                    renderPengajuan();
+
+                    Swal.fire(
+                        "Ditolak!",
+                        `Produk "${produkDitolak.name}" telah ditolak.<br><br><small>Alasan: ${result.value.alasan}</small>`,
+                        "info",
+                    );
+                }
+            });
+        };
+
+        // Aksi Hapus Produk Aktif
+        window.hapusProduk = function (index) {
+            Swal.fire({
+                title: "Yakin hapus produk ini?",
+                text: "Produk akan dihapus dari etalase toko!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#e74c3c",
+                confirmButtonText: "Ya, Hapus!",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    produkAktif.splice(index, 1);
+                    renderProdukAktif();
+                    Swal.fire("Terhapus!", "Produk telah dihapus.", "success");
+                }
+            });
+        };
+
+        // Aksi Detail
+        window.lihatDetail = function (nama) {
+            Swal.fire(
+                "Detail Produk",
+                `Ini adalah tampilan simulasi detail untuk ${nama}.`,
+                "info",
+            );
+        };
+
+        // ==========================================
+        // LOGIKA DATABASE DUMMY: MITRA UMKM
+        // ==========================================
+
+        // 1. Data Dummy Mitra
+        let mitraAktif = [
+            {
+                "id": 301,
+                "name": "Anyam Cantik",
+                "location": "Tamalanrea, Makassar",
+                "productCount": 8,
+                "status": "Aktif"
+            },
+            {
+                "id": 302,
+                "name": "Apotek Tradisi",
+                "location": "Malang, Jawa Timur",
+                "productCount": 7,
+                "status": "Aktif"
+            },
+            {
+                "id": 303,
+                "name": "Dapur Kue Warisan",
+                "location": "Malang, Jawa Timur",
+                "productCount": 10,
+                "status": "Aktif"
+            },
+            {
+                "id": 304,
+                "name": "Kebun Benih Nusantara",
+                "location": "Tamalanrea, Makassar",
+                "productCount": 8,
+                "status": "Aktif"
+            },
+            {
+                "id": 305,
+                "name": "Kopi Lokal Sejati",
+                "location": "Tamalanrea, Makassar",
+                "productCount": 9,
+                "status": "Aktif"
+            },
+            {
+                "id": 306,
+                "name": "Kreasi Hijau Lokal",
+                "location": "Malang, Jawa Timur",
+                "productCount": 7,
+                "status": "Aktif"
+            },
+            {
+                "id": 307,
+                "name": "Kreasi Tenun Kita",
+                "location": "Malang, Jawa Timur",
+                "productCount": 9,
+                "status": "Aktif"
+            },
+            {
+                "id": 308,
+                "name": "Studio Kreatif Lokal",
+                "location": "Tamalanrea, Makassar",
+                "productCount": 11,
+                "status": "Aktif"
+            },
+            {
+                "id": 309,
+                "name": "Studio Foto Lokal",
+                "location": "Palembang, Sumatera Selatan",
+                "productCount": 1,
+                "status": "Aktif"
+            },
+            {
+                "id": 310,
+                "name": "Studio Web Kreatif",
+                "location": "Pontianak, Kalimantan Barat",
+                "productCount": 1,
+                "status": "Aktif"
+            },
+            {
+                "id": 311,
+                "name": "Toko Batik Desa",
+                "location": "Malang, Jawa Timur",
+                "productCount": 7,
+                "status": "Aktif"
+            },
+            {
+                "id": 312,
+                "name": "Toko Cemilan Nusantara",
+                "location": "Malang, Jawa Timur",
+                "productCount": 11,
+                "status": "Aktif"
+            },
+            {
+                "id": 313,
+                "name": "Toko Jasa Profesional",
+                "location": "Banjarmasin, Kalimantan Selatan",
+                "productCount": 1,
+                "status": "Aktif"
+            },
+            {
+                "id": 314,
+                "name": "Toko Tulis Artikel",
+                "location": "Lampung, Sumatera",
+                "productCount": 1,
+                "status": "Aktif"
+            },
+            {
+                "id": 315,
+                "name": "Warung Rasa Kampung",
+                "location": "Tamalanrea, Makassar",
+                "productCount": 9,
+                "status": "Aktif"
+            }
+        ];
+
+        let pengajuanMitra = [
+            { id: 401, name: "Dapur Rica Minahasa", owner: "Tante Lala", contact: "0812-4444-xxxx", status: "Pending" },
+            { id: 402, name: "Kriya Anyam Dewata", owner: "Bli Wayan", contact: "0853-9999-xxxx", status: "Pending" }
+        ];
+
+        // 2. Fungsi Render Daftar Mitra Aktif
+        function renderMitraAktif() {
+            const tbody = document.getElementById('tbody-mitra-aktif');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            mitraAktif.forEach((item, index) => {
+                tbody.innerHTML += `
+          <tr style="animation: fadeIn 0.5s;">
+            <td>#${item.id}</td>
+            <td><strong>${item.name}</strong></td>
+            <td><i class="fa-solid fa-location-dot text-muted"></i> ${item.location}</td>
+            <td><span class="badge badge-active">${item.productCount} Produk</span></td>
+            <td><span class="badge badge-active">${item.status}</span></td>
+            <td>
+              <button class="btn-action btn-detail" onclick="lihatDetailMitra('${item.name}')"><i class="fa-solid fa-eye"></i> Detail</button>
+            </td>
+            <td>
+              <button class="btn-action btn-delete" onclick="hapusMitra(${index})"><i class="fa-solid fa-trash"></i> Hapus</button>
+            </td>
+          </tr>
+        `;
+            });
+        }
+
+        // 3. Fungsi Render Pengajuan Mitra
+        function renderPengajuanMitra() {
+            const tbody = document.getElementById('tbody-pengajuan-mitra');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (pengajuanMitra.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888;">Tidak ada pengajuan kemitraan baru.</td></tr>';
+                return;
+            }
+
+            pengajuanMitra.forEach((item, index) => {
+                tbody.innerHTML += `
+          <tr style="animation: fadeIn 0.5s;">
+            <td>#${item.id}</td>
+            <td><strong>${item.name}</strong></td>
+            <td><i class="fa-solid fa-user text-muted"></i> ${item.owner}</td>
+            <td><i class="fa-solid fa-phone text-muted"></i> ${item.contact}</td>
+            <td><span class="badge badge-pending">${item.status}</span></td>
+            <td>
+              <button class="btn-action btn-approve" onclick="setujuMitra(${index})"><i class="fa-solid fa-check"></i> Setuju</button>
+              <button class="btn-action btn-reject" onclick="tolakMitra(${index})"><i class="fa-solid fa-xmark"></i> Tolak</button>
+            </td>
+          </tr>
+        `;
+            });
+        }
+
+        // Panggil saat halaman diload
+        renderMitraAktif();
+        renderPengajuanMitra();
+
+        // ==========================================
+        // LOGIKA AKSI MITRA (SETUJU, TOLAK, HAPUS)
+        // ==========================================
+
+        // Aksi Setuju Mitra Baru
+        window.setujuMitra = function (index) {
+            let mitraDisetujui = pengajuanMitra[index];
+
+            let mitraBaru = {
+                id: mitraDisetujui.id,
+                name: mitraDisetujui.name,
+                location: "Lokasi Belum Diatur",
+                productCount: 0,
+                status: "Aktif"
+            };
+
+            mitraAktif.push(mitraBaru);
+            pengajuanMitra.splice(index, 1);
+
+            renderMitraAktif();
+            renderPengajuanMitra();
+
+            Swal.fire('Berhasil!', `Toko "${mitraDisetujui.name}" telah disetujui dan resmi menjadi mitra BeliKi.`, 'success');
+        };
+
+        // Aksi Tolak Mitra Baru
+        window.tolakMitra = function (index) {
+            let mitraDitolak = pengajuanMitra[index];
+
+            Swal.fire({
+                title: 'Tolak Pengajuan Mitra',
+                html: `
+          <div style="text-align: left;">
+            <p style="margin-bottom: 5px; font-weight: bold;">Alasan Penolakan:</p>
+            <select id="alasan-tolak-mitra" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 15px;">
+              <option value="Dokumen Usaha Tidak Valid / Fiktif">Dokumen Usaha Tidak Valid / Fiktif</option>
+              <option value="Bukan UMKM Lokal">Bukan UMKM Lokal (Reseller Barang Impor)</option>
+              <option value="Informasi Kontak Mencurigakan">Informasi Kontak Mencurigakan</option>
+            </select>
+          </div>
+        `,
+                showCancelButton: true,
+                confirmButtonText: 'Tolak Mitra',
+                confirmButtonColor: '#e74c3c',
+                cancelButtonText: 'Batal',
+                preConfirm: () => {
+                    return document.getElementById('alasan-tolak-mitra').value;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    pengajuanMitra.splice(index, 1);
+                    renderPengajuanMitra();
+                    Swal.fire('Ditolak!', `Pengajuan dari "${mitraDitolak.name}" telah ditolak.<br><br><small>Alasan: ${result.value}</small>`, 'info');
+                }
+            });
+        };
+
+        // Aksi Hapus Mitra Aktif
+        window.hapusMitra = function (index) {
+            Swal.fire({
+                title: 'Putus Kemitraan?',
+                text: "Toko ini beserta seluruh produknya akan dihapus permanen dari etalase!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e74c3c',
+                confirmButtonText: 'Ya, Hapus!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    mitraAktif.splice(index, 1);
+                    renderMitraAktif();
+                    Swal.fire('Terhapus!', 'Mitra UMKM telah dihapus dari sistem BeliKi.', 'success');
+                }
+            });
+        };
+
+        // Aksi Detail Mitra
+        window.lihatDetailMitra = function (nama) {
+            Swal.fire('Profil UMKM', `Ini adalah simulasi tampilan profil lengkap untuk toko ${nama}.`, 'info');
+        };
+
+    </script>
+</body>
+
+</html>

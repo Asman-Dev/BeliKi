@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeliKi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span><a href="index.html">BeliKi</a></span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="cari-input" class="input-pencarian" placeholder="Cari produk...">
+            <button class="btn-pencarian"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fa-regular fa-moon"></i><span class="labelMobile">Ganti Tema</span>
+            </button>
+            <button class="btn-primary" onclick="window.location.href='auth.html'">Masuk/Daftar</button>
+        </div>
+    </header>
+
+    <!-- SECTION -->
+    <div
+        style="background-color: #fff3cd; color: #856404; padding: 12px; text-align: center; font-size: 0.9rem; font-weight: bold; border-bottom: 1px solid #ffeeba;">
+        <i class="fa-solid fa-triangle-exclamation"></i> Catatan: Halaman pelacakan ini adalah simulasi interaktif UI/UX
+        untuk demonstrasi. Tidak ada pengiriman fisik yang dilakukan.
+    </div>
+
+    <div class="breadcrumb">
+        <a href='index.html'>Beranda</a> &gt;<span class="highlight-text">Lacak Pesanan</span>
+    </div>
+
+    <section class="tracking-container">
+        
+        <div class="track-left">
+
+            <div class="track-container">
+                <div id="tracking-map" class="tracking-map-view"></div>
+                <button id="btn-reset-map" class="btn-reset-map">
+                    <i class="fa-solid fa-location-crosshairs"></i> Reset Posisi
+                </button>
+            </div>
+
+            <div class="info-cards-wrapper">
+                <div class="info-card">
+                    <h4 class="info-card-title"><i class="fa-solid fa-motorcycle"></i> Informasi Kurir</h4>
+
+                    <div id="courier-waiting" class="courier-waiting-state">
+                        <p class="waiting-text">"Kamu akan mendapatkan kurir setelah paket siap dikirim yaa 🛵"</p>
+                    </div>
+
+                    <div id="courier-assigned" class="courier-assigned-state" style="display: none;">
+                        <img src="https://placehold.co/60x60/png?text=Kurir" class="courier-img" alt="Foto Kurir">
+                        <div class="courier-details">
+                            <p class="courier-name">Daeng Mahdi (BeliKi Express)</p>
+                            <p class="courier-vehicle">DD 1234 XY - Honda Vario</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4 class="info-card-title"><i class="fa-solid fa-box"></i> Detail Paket</h4>
+                    <p class="info-label">No. Resi</p>
+                    <p class="info-value-primary">BLK-998273645</p>
+                    <p class="info-label">Layanan</p>
+                    <p class="info-value">Instan (Estimasi 2 Jam)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="track-right">
+            <h3 class="track-right-title">Status Pengiriman</h3>
+
+            <div class="timeline-container" id="tracking-timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item active" id="status-awal">
+                    <h5>Pesanan Diproses Penjual</h5>
+                    <p class="desc">Pembayaran diverifikasi. Penjual sedang memproses pesanan Anda.</p>
+                    <p class="time">Hari Ini, 19:10 WITA</p>
+                </div>
+            </div>
+
+            <button id="btn-end-sim" class="btn-end-sim">
+                <i class="fa-solid fa-forward-fast"></i> Akhiri Simulasi (Paket Tiba)
+            </button>
+        </div>
+    </section>
+
+    <div id="rating-modal" class="rating-modal-overlay" style="display: none;">
+        <div class="rating-modal-card">
+            <h3 class="rating-title">Beri Ulasan Pesanan</h3>
+
+            <div class="rating-product-info">
+                <img id="rating-prod-img" src="" class="rating-prod-img" alt="Produk">
+                <div>
+                    <p id="rating-prod-name" class="rating-prod-name">Memuat Produk...</p>
+                    <p id="rating-store-name" class="rating-store-name">
+                        <i class="fa-solid fa-store"></i> Memuat Toko...
+                    </p>
+                </div>
+            </div>
+
+            <div class="star-row">
+                <span class="star-label">Kualitas Produk</span>
+                <div class="star-group" data-target="produk">
+                    <i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i>
+                </div>
+            </div>
+
+            <div class="star-row">
+                <span class="star-label">Layanan Toko</span>
+                <div class="star-group" data-target="toko">
+                    <i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i>
+                </div>
+            </div>
+
+            <div class="star-row margin-bottom-md">
+                <span class="star-label">Kurir (Daeng Mahdi)</span>
+                <div class="star-group" data-target="kurir">
+                    <i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i><i class="fa-solid fa-star star-btn active"></i>
+                </div>
+            </div>
+
+            <label class="review-label">Kritik & Saran (Opsional)</label>
+            <textarea class="review-textarea" rows="3" placeholder="Tulis pengalaman belanjamu di sini..."></textarea>
+
+            <button id="btn-submit-rating" class="btn-submit-rating">
+                Kirim Ulasan <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>BeliKi</h4>
+                    <ul>
+                        <li><a href="#top">Beranda</a></li>
+                        <li><a href="#">Rekomendasi</a></li>
+                        <li><a href="#">Kategori</a></li>
+                        <li><a href="#kisah">Tentang Kami</a></li>
+                        <li><a href="#testimoni">Apa Kata Mereka</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Cari sesuatu</h4>
+                    <ul>
+                        <li><a href="">Kuliner</a></li>
+                        <li><a href="">Fashion</a></li>
+                        <li><a href="">Jasa & Kreatif</a></li>
+                        <li><a href="">Keperluan Sehari-hari</a></li>
+                        <li><a href="">Kerajinan Tangan</a></li>
+                        <li><a href="">Agribisnis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bergabung bersama kami</h4>
+                    <ul>
+                        <li><a href="">Ingin produkmu ada di sini?</a></li>
+                        <li><a href="">Ingin membangun usaha?</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#bottom"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-row">
+                    <div class="title">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>BeliKi</p>
+                    </div>
+                    <div class="cr">
+                        <p>&copy; Copyright 2026, All right Reserve</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
