@@ -2428,7 +2428,7 @@ if (detailContainer) {
       const qtyInput = document.querySelector(".qty-input");
       const sumCurrent = document.querySelector(".sum-current");
       const totalPriceEl = document.querySelector(".total-price");
-      const ongkir = 3000;
+      const ongkir = product.ongkir;
       let currentQty = 1;
 
       // Fungsi untuk mengupdate semua harga di layar
